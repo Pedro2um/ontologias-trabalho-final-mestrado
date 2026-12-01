@@ -1,0 +1,104 @@
+package linha in bouldering
+use geografia
+
+/// Graduação de dificuldade na escala V (Hueco), de V0 a V13. Também chamada
+/// de "grau". A ordem de declaração é a ordem de dificuldade: V0 é o mais
+/// fácil, V13 o mais difícil.
+/// @label:pt-br Grau V
+/// @label:en V grade
+enum GrauV {
+    V0,
+    V1,
+    V2,
+    V3,
+    V4,
+    V5,
+    V6,
+    V7,
+    V8,
+    V9,
+    V10,
+    V11,
+    V12,
+    V13
+}
+
+/// Uma linha de escalada estabelecida pela comunidade sobre um bloco: um
+/// percurso convencionado, que começa em certas agarras (a "saída") e
+/// termina em outras (a "virada"). Também chamado de "linha"; em inglês,
+/// "boulder problem". É um objeto social, distinto do bloco -- um bloco tem
+/// vários boulders, e um boulder depende do bloco sem nunca mudar de bloco.
+/// A descrição é a instrução de como fazê-lo ("saída em invertida e vira no
+/// Jaca com Mel"). Exemplo: Jaca com Mel.
+/// @label:pt-br Boulder
+/// @label:en Boulder line
+kind Boulder {
+    nome: string [0..1]
+    descricao: string
+}
+
+/// O boulder está traçado sobre um único bloco, do qual não muda.
+relation Boulder [0..*] -- estaEm -- [1] (const) Bloco
+
+/// As agarras em que as mãos são postas no início (a "saída").
+relation Boulder [0..*] -- comecaEm -- [1..*] (const) Agarra
+
+/// As agarras ou a borda onde o boulder termina (a "virada").
+relation Boulder [0..*] -- terminaEm -- [1..*] (const) Agarra
+
+/// Quem cai deste boulder cai nesta zona.
+relation Boulder [1..*] -- caiEm -- [1] ZonaDeQueda
+
+/// O boulder é definido a partir de outro: tem a mesma saída ou a mesma
+/// virada, entra nele no meio do caminho, ou é ele com outra saída (por
+/// exemplo, a versão com saída sentada, "SDS").
+relation Boulder [0..*] -- derivaDe -- [0..*] (const) Boulder
+
+/// Boulder ainda não encadenado: ninguém o escalou do início ao fim. Também
+/// chamado de "proj".
+/// @label:pt-br Projeto
+/// @label:en Project
+phase Projeto specializes Boulder
+
+/// Boulder que já teve a primeira ascensão: foi "encadenado" ou "mandado".
+/// @label:pt-br Boulder consolidado
+/// @label:en Established boulder
+phase BoulderConsolidado specializes Boulder
+
+disjoint complete genset cicloDeVida where Projeto, BoulderConsolidado specializes Boulder
+
+/// Boulder definido também por uma regra de execução. Critério: a regra é
+/// uma condição de execução que não decorre das agarras de saída e de
+/// virada -- uma obrigação ("tem que pular da agarra x para a y", "dá um
+/// bote na borda") ou uma restrição ("sem usar o batente"). Se as agarras de
+/// saída e de virada bastam para definir a linha, ela é só um boulder. Todo
+/// problema é um boulder; nem todo boulder é um problema. A regra faz parte
+/// da identidade da linha -- sem ela seria outro boulder --, por isso é
+/// constante.
+/// @label:pt-br Problema
+/// @label:en Prescribed-move line
+subkind Problema specializes Boulder {
+    regra: const string
+}
+
+/// Boulder que percorre o bloco predominantemente na horizontal. Em inglês,
+/// "traverse".
+/// @label:pt-br Travessia
+/// @label:en Traverse
+subkind Travessia specializes Boulder {
+    sentido: const SentidoDaTravessia
+}
+
+/// Sentido em que a travessia percorre o bloco, visto de frente para a face.
+/// @label:pt-br Sentido da travessia
+/// @label:en Traverse direction
+enum SentidoDaTravessia {
+    esquerdaParaDireita,
+    direitaParaEsquerda
+}
+
+/// Boulder alto, em que uma queda das partes finais tem consequência grave
+/// mesmo com crashpads. A comunidade usa o termo em inglês.
+/// @label:pt-br Highball
+/// @label:en Highball
+subkind Highball specializes Boulder

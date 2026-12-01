@@ -1,0 +1,61 @@
+package documentacao in bouldering
+use geografia
+use linha
+
+/// Guia de escalada de uma área, publicado em edições, com uma ficha para
+/// cada boulder e fotos anotadas. Também chamado de "guia"; em inglês,
+/// "topo". É um objeto de informação (UFO-C). Exemplo: Croqui do Morro do
+/// Moreno, 1ª edição.
+/// @label:pt-br Croqui
+/// @label:en Topo
+kind Croqui {
+    titulo: string
+    edicao: const number
+    ano: const number
+    @componenthood [1] <>-- [1..*] (fichas) FichaDoBoulder
+    @componenthood [1] <>-- [1..*] (fotos) FotoDoCroqui
+}
+
+/// O croqui descreve uma área de escalada.
+relation Croqui [0..*] -- cobre -- [1] (const) AreaDeEscalada
+
+/// O trecho de uma edição do croqui dedicado a um boulder: nome, grau,
+/// descrição e crédito de primeira ascensão ("Jaca com Mel - V0 / Saída de
+/// agarra boa e vira na direita / (Treme Treme, 2023)"). O grau da ficha é o
+/// grau que essa edição dá ao boulder: o consenso da comunidade, para um
+/// boulder consolidado, ou uma estimativa, para um projeto -- e um projeto
+/// pode não ter grau. Como cada edição tem suas fichas, uma revisão de grau
+/// numa edição nova não apaga a anterior.
+/// @label:pt-br Ficha do boulder
+/// @label:en Topo entry
+kind FichaDoBoulder {
+    grau: const GrauV [0..1]
+}
+
+/// A ficha descreve um boulder.
+relation FichaDoBoulder [0..*] -- descreve -- [1] (const) Boulder
+
+/// Fotografia de um bloco, publicada no croqui com os boulders desenhados
+/// por cima.
+/// @label:pt-br Foto do croqui
+/// @label:en Topo photograph
+kind FotoDoCroqui {
+    @componenthood [1] <>-- [1..*] (marcacoes) Marcacao
+}
+
+/// A foto mostra o bloco.
+relation FotoDoCroqui [0..*] -- mostra -- [1..*] Bloco
+
+/// Traçado desenhado sobre uma foto do croqui que indica o percurso de um
+/// boulder, do início ao fim, identificado por um número. O número é da
+/// marcação, e não do boulder: o mesmo boulder pode ter outro número em
+/// outra foto. A cor do traçado não é modelada: é uma convenção gráfica de
+/// cada publicação.
+/// @label:pt-br Marcação
+/// @label:en Line marking
+kind Marcacao {
+    numero: const number
+}
+
+/// A marcação representa o boulder.
+relation Marcacao [0..*] -- representa -- [1] (const) Boulder

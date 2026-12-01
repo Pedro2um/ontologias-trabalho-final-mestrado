@@ -1,0 +1,113 @@
+name: Release tonto
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing signed release tag, for example v0.9.0
+        required: true
+        type: string
+      publish_npm:
+        description: Publish the CLI package to npm
+        required: true
+        default: false
+        type: boolean
+      publish_marketplace:
+        description: Publish the extension to the VS Code Marketplace
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ inputs.release_tag }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Verify, package, and release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          ref: ${{ inputs.release_tag }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Install npm with trusted publishing support
+        run: npm install --global npm@^11.5.1
+      - name: Report npm version
+        run: npm --version
+      - name: Verify signed release tag
+        env:
+          RELEASE_SIGNING_PUBLIC_KEY: ${{ secrets.RELEASE_SIGNING_PUBLIC_KEY }}
+          RELEASE_SIGNING_FINGERPRINT: ${{ vars.RELEASE_SIGNING_FINGERPRINT }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          test -n "$RELEASE_SIGNING_PUBLIC_KEY" || { echo "Set the RELEASE_SIGNING_PUBLIC_KEY repository secret."; exit 1; }
+          test -n "$RELEASE_SIGNING_FINGERPRINT" || { echo "Set the RELEASE_SIGNING_FINGERPRINT repository variable."; exit 1; }
+          printf '%s\n' "$RELEASE_SIGNING_PUBLIC_KEY" | gpg --batch --import
+          gpg --batch --with-colons --fingerprint |
+            awk -F: '$1 == "fpr" { print $10 }' |
+            grep -Fx "$RELEASE_SIGNING_FINGERPRINT"
+          git verify-tag "$RELEASE_TAG"
+      - run: npm ci
+      - name: Check lockstep versions and tag
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: npm run versions:check -- "$RELEASE_TAG"
+      - run: npm run build
+      - run: npm test
+      - run: npm run lint
+      - name: Run VS Code integration checks
+        run: xvfb-run -a npm run test:integration --workspace=tonto-vscode
+      - name: Pack and install the CLI outside the workspace
+        run: npm run test:package --workspace=tonto-language
+      - name: Create the npm package artifact
+        run: |
+          mkdir -p release-artifacts
+          npm pack --workspace=tonto-language --pack-destination release-artifacts
+      - name: Package the VS Code extension
+        run: npm run package --workspace=tonto-vscode
+      - name: Publish CLI to npm
+        if: ${{ inputs.publish_npm }}
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          VERSION="${RELEASE_TAG#v}"
+          TARBALL="release-artifacts/tonto-language-${VERSION}.tgz"
+          EXPECTED_INTEGRITY="sha512-$(openssl dgst -sha512 -binary "$TARBALL" | openssl base64 -A)"
+          if PUBLISHED_INTEGRITY="$(npm view "tonto-language@${VERSION}" dist.integrity 2>/dev/null)"; then
+            test "$PUBLISHED_INTEGRITY" = "$EXPECTED_INTEGRITY" || {
+              echo "tonto-language@${VERSION} already exists with different contents."; exit 1;
+            }
+            echo "Matching tonto-language@${VERSION} is already published; skipping."
+          else
+            npm publish "./$TARBALL" --access public --provenance
+          fi
+      - name: Publish extension to the Visual Studio Marketplace
+        if: ${{ inputs.publish_marketplace }}
+        working-directory: packages/extension
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: npx @vscode/vsce publish --packagePath "tonto-${RELEASE_TAG#v}.vsix" --oidc --skip-duplicate
+      - name: Create or update the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          VERSION="${RELEASE_TAG#v}"
+          VSIX="packages/extension/tonto-${VERSION}.vsix"
+          TARBALL="release-artifacts/tonto-language-${VERSION}.tgz"
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "$VSIX" "$TARBALL" --clobber
+          else
+            gh release create "$RELEASE_TAG" "$VSIX" "$TARBALL" --verify-tag --generate-notes --title "tonto ${VERSION}"
+          fi
