@@ -1,0 +1,17 @@
+/// Ontologia de referência para a catalogação de escalada em bloco (bouldering)
+/// outdoor, fundamentada na UFO. Distingue o bloco de rocha das linhas
+/// estabelecidas sobre ele, situa os blocos em complexos e áreas, e descreve as
+/// ascensões, os agentes, as condições de risco e a documentação visual dos
+/// croquis. Fonte primária de instâncias: o Croqui de Bouldering do Morro do
+/// Moreno (Vila Velha, ES).
+/// @label Bouldering
+/// @label:pt-br Bouldering
+/// @namespace https://example.org/ontologies/bouldering#
+/// @version 1.0.0
+/// @creator Pedro Igor Gomes de Morais
+/// @creator Matheus Saick De Martin
+ontology bouldering bundles
+    geografia from <geografia.tonto>
+    linha from <linha.tonto>
+    historico from <historico.tonto>
+    documentacao from <documentacao.tonto>

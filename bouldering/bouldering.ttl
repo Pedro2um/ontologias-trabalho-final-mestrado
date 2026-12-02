@@ -1,0 +1,1023 @@
+# Written by `tonto gufo` from the tonto ontology bouldering, packages documentacao, geografia, historico, linha.
+# Change the model and export it again, rather than this file.
+
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix bouldering: <https://example.org/ontologies/bouldering#> .
+
+<https://example.org/ontologies/bouldering> a owl:Ontology ;
+    rdfs:label "Bouldering", "Bouldering"@pt-br ;
+    rdfs:comment """Ontologia de referência para a catalogação de escalada em bloco (bouldering)
+outdoor, fundamentada na UFO. Distingue o bloco de rocha das linhas
+estabelecidas sobre ele, situa os blocos em complexos e áreas, e descreve as
+ascensões, os agentes, as condições de risco e a documentação visual dos
+croquis. Fonte primária de instâncias: o Croqui de Bouldering do Morro do
+Moreno (Vila Velha, ES).""" ;
+    owl:imports <http://purl.org/nemo/gufo#> ;
+    dcterms:description """Ontologia de referência para a catalogação de escalada em bloco (bouldering)
+outdoor, fundamentada na UFO. Distingue o bloco de rocha das linhas
+estabelecidas sobre ele, situa os blocos em complexos e áreas, e descreve as
+ascensões, os agentes, as condições de risco e a documentação visual dos
+croquis. Fonte primária de instâncias: o Croqui de Bouldering do Morro do
+Moreno (Vila Velha, ES).""" ;
+    dcterms:title "Bouldering", "Bouldering"@pt-br ;
+    owl:versionInfo "1.0.0" ;
+    dcterms:creator "Matheus Saick De Martin", "Pedro Igor Gomes de Morais" ;
+    vann:preferredNamespacePrefix "bouldering" ;
+    vann:preferredNamespaceUri "https://example.org/ontologies/bouldering#" .
+
+bouldering:Croqui a owl:Class, gufo:Kind ;
+    rdfs:label "Croqui"@pt-br, "Topo"@en ;
+    rdfs:comment """Guia de escalada de uma área, publicado em edições, com uma ficha para
+cada boulder e fotos anotadas. Também chamado de \"guia\"; em inglês,
+\"topo\". É um objeto de informação (UFO-C). Exemplo: Croqui do Morro do
+Moreno, 1ª edição.""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf
+        gufo:FunctionalComplex,
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Croqui.titulo ;
+          owl:minCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Croqui.edicao ;
+          owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Croqui.ano ;
+          owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Croqui.hasComponentFichaDoBoulder ;
+          owl:someValuesFrom bouldering:FichaDoBoulder ],
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Croqui.hasComponentFotoDoCroqui ;
+          owl:someValuesFrom bouldering:FotoDoCroqui ],
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Croqui.cobre ;
+          owl:onClass bouldering:AreaDeEscalada ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+bouldering:FichaDoBoulder a owl:Class, gufo:Kind ;
+    rdfs:label "Ficha do boulder"@pt-br, "Topo entry"@en ;
+    rdfs:comment """O trecho de uma edição do croqui dedicado a um boulder: nome, grau,
+descrição e crédito de primeira ascensão (\"Jaca com Mel - V0 / Saída de
+agarra boa e vira na direita / (Treme Treme, 2023)\"). O grau da ficha é o
+grau que essa edição dá ao boulder: o consenso da comunidade, para um
+boulder consolidado, ou uma estimativa, para um projeto -- e um projeto
+pode não ter grau. Como cada edição tem suas fichas, uma revisão de grau
+numa edição nova não apaga a anterior.""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf
+        gufo:FunctionalComplex,
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:FichaDoBoulder.grau ;
+          owl:onClass bouldering:GrauV ;
+          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf bouldering:Croqui.hasComponentFichaDoBoulder ] ;
+          owl:someValuesFrom bouldering:Croqui ],
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:FichaDoBoulder.descreve ;
+          owl:onClass bouldering:Boulder ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+bouldering:FotoDoCroqui a owl:Class, gufo:Kind ;
+    rdfs:label "Foto do croqui"@pt-br, "Topo photograph"@en ;
+    rdfs:comment """Fotografia de um bloco, publicada no croqui com os boulders desenhados
+por cima.""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf
+        gufo:FunctionalComplex,
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf bouldering:Croqui.hasComponentFotoDoCroqui ] ;
+          owl:someValuesFrom bouldering:Croqui ],
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:FotoDoCroqui.hasComponentMarcacao ;
+          owl:someValuesFrom bouldering:Marcacao ],
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:FotoDoCroqui.mostra ;
+          owl:someValuesFrom bouldering:Bloco ] .
+
+bouldering:Marcacao a owl:Class, gufo:Kind ;
+    rdfs:label "Marcação"@pt-br, "Line marking"@en ;
+    rdfs:comment """Traçado desenhado sobre uma foto do croqui que indica o percurso de um
+boulder, do início ao fim, identificado por um número. O número é da
+marcação, e não do boulder: o mesmo boulder pode ter outro número em
+outra foto. A cor do traçado não é modelada: é uma convenção gráfica de
+cada publicação.""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf
+        gufo:FunctionalComplex,
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Marcacao.numero ;
+          owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf bouldering:FotoDoCroqui.hasComponentMarcacao ] ;
+          owl:someValuesFrom bouldering:FotoDoCroqui ],
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Marcacao.representa ;
+          owl:onClass bouldering:Boulder ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+bouldering:AreaDeEscalada a owl:Class, gufo:Kind ;
+    rdfs:label "Área de escalada"@pt-br, "Climbing area"@en ;
+    rdfs:comment """Lugar reconhecido pela comunidade de escalada como destino de bouldering,
+cujos membros são os blocos escaláveis nele. Também chamado de \"pico\".
+Exemplo: Morro do Moreno.""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf
+        gufo:Collection,
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:AreaDeEscalada.nome ;
+          owl:minCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:AreaDeEscalada.hasCollectionMemberBloco ;
+          owl:someValuesFrom bouldering:Bloco ] .
+
+bouldering:Complexo a owl:Class, gufo:Kind ;
+    rdfs:label "Complexo"@pt-br, "Boulder complex"@en ;
+    rdfs:comment """Agrupamento de blocos próximos que a comunidade trata como uma unidade de
+orientação e acesso. Também chamado de \"setor\". Exemplo: Complexo da
+Jaqueira. Um complexo é uma subcoleção da área em que está; como seus
+blocos são membros da área por si mesmos, a ligação entre complexo e área
+é escrita como associação (`ficaEm`), com a restrição de que todo bloco de
+um complexo é membro da área do complexo.""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf
+        gufo:Collection,
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Complexo.nome ;
+          owl:minCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Complexo.hasCollectionMemberBloco ;
+          owl:onClass bouldering:Bloco ;
+          owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Complexo.ficaEm ;
+          owl:onClass bouldering:AreaDeEscalada ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+bouldering:Bloco a owl:Class, gufo:Kind ;
+    rdfs:label "Bloco"@pt-br, "Boulder (rock)"@en ;
+    rdfs:comment """Bloco de rocha individual: o objeto físico sobre o qual os boulders são
+escalados. Também chamado de \"pedra\". Em inglês, \"boulder\" designa a
+rocha; aqui a rocha é sempre \"bloco\", e \"boulder\" é a linha. Pertence a
+uma área e, opcionalmente, a um complexo -- há blocos isolados, fora de
+qualquer complexo. Exemplo: Bloco da Jaqueira.""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf
+        gufo:FunctionalComplex,
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Bloco.nome ;
+          owl:minCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf bouldering:AreaDeEscalada.hasCollectionMemberBloco ] ;
+          owl:someValuesFrom bouldering:AreaDeEscalada ],
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Bloco.hasComponentAgarra ;
+          owl:someValuesFrom bouldering:Agarra ] .
+
+bouldering:Agarra a owl:Class, gufo:Kind ;
+    rdfs:label "Agarra"@pt-br, "Hold"@en ;
+    rdfs:comment """Parte do bloco usada como apoio de mão ou de pé, inclusive a borda por
+onde se vira o bloco. Também chamada de \"pegada\". É uma entidade, e não um
+texto, para que vários boulders possam começar ou terminar na mesma
+agarra. Algumas recebem nome próprio da comunidade (por exemplo, \"o
+Jorge\"). Seu tipo (reglete, batente, invertida...) não é modelado: está
+na descrição do boulder.""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf
+        gufo:FunctionalComplex,
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf bouldering:Bloco.hasComponentAgarra ] ;
+          owl:onClass bouldering:Bloco ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+bouldering:ZonaDeQueda a owl:Class, gufo:Kind ;
+    rdfs:label "Zona de queda"@pt-br, "Fall zone"@en ;
+    rdfs:comment """Área do terreno ao pé do bloco onde cai quem cai de um boulder. Também
+chamada de \"base\" ou \"landing\".""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf
+        gufo:FunctionalComplex,
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:ZonaDeQueda.base ;
+          owl:someValuesFrom bouldering:CondicaoDaBase ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf bouldering:Boulder.caiEm ] ;
+          owl:someValuesFrom bouldering:Boulder ] .
+
+bouldering:CondicaoDaBase a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "Condição da base"@pt-br, "Landing condition"@en ;
+    rdfs:comment """Condição do terreno da zona de queda. Uma base irregular tem pedras,
+raízes ou desníveis que dificultam a disposição de crashpads e o trabalho
+dos spotters.""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf gufo:QualityValue ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:oneOf (
+                              bouldering:CondicaoDaBase.inclinada
+                              bouldering:CondicaoDaBase.irregular
+                              bouldering:CondicaoDaBase.plana
+                          ) ] .
+
+bouldering:CondicaoDaBase.plana a owl:NamedIndividual, bouldering:CondicaoDaBase ;
+    rdfs:label "plana" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> .
+
+bouldering:CondicaoDaBase.inclinada a owl:NamedIndividual, bouldering:CondicaoDaBase ;
+    rdfs:label "inclinada" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> .
+
+bouldering:CondicaoDaBase.irregular a owl:NamedIndividual, bouldering:CondicaoDaBase ;
+    rdfs:label "irregular" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        bouldering:CondicaoDaBase.inclinada
+        bouldering:CondicaoDaBase.irregular
+        bouldering:CondicaoDaBase.plana
+    ) .
+
+bouldering:Pessoa a owl:Class, gufo:Kind ;
+    rdfs:label "Pessoa"@pt-br, "Person"@en ;
+    rdfs:comment """Uma pessoa, no sentido corrente. A comunidade a conhece muitas vezes por
+apelidos, e um mesmo escalador aparece ora pelo nome, ora pelo apelido
+(\"Treme Treme\" é Gabriel Rezende).""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf
+        gufo:FunctionalComplex,
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Pessoa.nome ;
+          owl:minCardinality "1"^^xsd:nonNegativeInteger ] .
+
+bouldering:Abertura a owl:Class, gufo:EventType ;
+    rdfs:label "Abertura"@pt-br, "Line opening"@en ;
+    rdfs:comment """A abertura de um boulder: alguém identificou a linha, limpou a rocha e a
+propôs. É o que faz o boulder existir, ainda como projeto. Também se diz
+\"abrir a linha\". Na escalada esportiva, \"conquistar uma via\" significa
+abri-la; no bouldering, e nesta ontologia, conquistar é fazer a primeira
+ascensão, por isso a abertura não se chama conquista.""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf
+        gufo:Event,
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Abertura.ano ;
+          owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf bouldering:Pessoa.abriu ] ;
+          owl:someValuesFrom bouldering:Pessoa ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf bouldering:Boulder.foiCriadoEm ] ;
+          owl:onClass bouldering:Boulder ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+bouldering:Ascensao a owl:Class, gufo:EventType ;
+    rdfs:label "Ascensão"@pt-br, "Ascent"@en ;
+    rdfs:comment """Uma escalada bem-sucedida de um boulder do início ao fim, sem cair, por
+uma pessoa. Também se diz \"encadenar\" ou \"mandar\"; em inglês, \"send\".""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf
+        gufo:Event,
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Ascensao.ano ;
+          owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf bouldering:Pessoa.realizou ] ;
+          owl:onClass bouldering:Pessoa ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf bouldering:Boulder.foiEscaladoEm ] ;
+          owl:onClass bouldering:Boulder ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:unionOf ( bouldering:PrimeiraAscensao bouldering:Repeticao ) ] .
+
+bouldering:PrimeiraAscensao a owl:Class, gufo:EventType ;
+    rdfs:label "Primeira ascensão"@pt-br, "First ascent"@en ;
+    rdfs:comment """A primeira ascensão de um boulder. Também chamada de \"FA\", do inglês
+\"first ascent\". O conquistador propõe nela o grau.""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf
+        bouldering:Ascensao,
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:PrimeiraAscensao.grauProposto ;
+          owl:onClass bouldering:GrauV ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf bouldering:Boulder.foiConsolidadoPor ] ;
+          owl:onClass bouldering:Boulder ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf bouldering:Grau.nasceuEm ] ;
+          owl:onClass bouldering:Grau ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+bouldering:Repeticao a owl:Class, gufo:EventType ;
+    rdfs:label "Repetição"@pt-br, "Repeat ascent"@en ;
+    rdfs:comment """Uma ascensão posterior à primeira. Em inglês, \"repeat\". O repetidor pode
+sugerir outro grau.""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf
+        bouldering:Ascensao,
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Repeticao.grauSugerido ;
+          owl:onClass bouldering:GrauV ;
+          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+bouldering:Escalador a owl:Class, gufo:Role ;
+    rdfs:label "Escalador"@pt-br, "Climber"@en ;
+    rdfs:comment "Pessoa que já escalou algum boulder." ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf bouldering:Pessoa ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:intersectionOf (
+                              bouldering:Pessoa
+                              [ a owl:Restriction ;
+                                owl:onProperty bouldering:Pessoa.realizou ;
+                                owl:someValuesFrom bouldering:Ascensao ]
+                          ) ] .
+
+bouldering:Conquistador a owl:Class, gufo:Role ;
+    rdfs:label "Conquistador"@pt-br, "First ascensionist"@en ;
+    rdfs:comment """Pessoa que fez a primeira ascensão de algum boulder: quem \"fez a FA\".
+Não confundir com o conquistador de uma via esportiva, que é quem a abre
+(aqui, o Abridor).""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf bouldering:Escalador ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:intersectionOf (
+                              bouldering:Escalador
+                              [ a owl:Restriction ;
+                                owl:onProperty bouldering:Pessoa.realizou ;
+                                owl:someValuesFrom bouldering:PrimeiraAscensao ]
+                          ) ] .
+
+bouldering:Repetidor a owl:Class, gufo:Role ;
+    rdfs:label "Repetidor"@pt-br, "Repeater"@en ;
+    rdfs:comment "Pessoa que repetiu algum boulder depois da primeira ascensão." ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf bouldering:Escalador ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:intersectionOf (
+                              bouldering:Escalador
+                              [ a owl:Restriction ;
+                                owl:onProperty bouldering:Pessoa.realizou ;
+                                owl:someValuesFrom bouldering:Repeticao ]
+                          ) ] .
+
+bouldering:Abridor a owl:Class, gufo:Role ;
+    rdfs:label "Abridor"@pt-br, "Line opener"@en ;
+    rdfs:comment "Pessoa que abriu algum boulder: quem \"abriu a linha\"." ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf bouldering:Pessoa ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:intersectionOf (
+                              bouldering:Pessoa
+                              [ a owl:Restriction ;
+                                owl:onProperty bouldering:Pessoa.abriu ;
+                                owl:someValuesFrom bouldering:Abertura ]
+                          ) ] .
+
+bouldering:RevisaoDeGrau a owl:Class, gufo:EventType ;
+    rdfs:label "Revisão de grau"@pt-br, "Grade revision"@en ;
+    rdfs:comment """Uma mudança do grau de consenso de um boulder, que a comunidade aceitou:
+subir o grau (\"upgrade\") ou descê-lo (\"decotar\", \"downgrade\"). O caso
+típico é a descoberta de uma beta nova, um jeito mais fácil de fazer o
+boulder, que leva a decotar o grau. Uma repetição só sugere um grau; a
+revisão é o que muda o consenso.""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf
+        gufo:Event,
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:RevisaoDeGrau.ano ;
+          owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:RevisaoDeGrau.grauAnterior ;
+          owl:onClass bouldering:GrauV ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:RevisaoDeGrau.grauNovo ;
+          owl:onClass bouldering:GrauV ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf bouldering:Grau.foiRevistoEm ] ;
+          owl:onClass bouldering:Grau ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf bouldering:Pessoa.propos ] ;
+          owl:someValuesFrom bouldering:Pessoa ] .
+
+bouldering:DonoDoProjeto a owl:Class, gufo:Role ;
+    rdfs:label "Dono do projeto"@pt-br, "Project holder"@en ;
+    rdfs:comment "Pessoa que reservou um projeto para si." ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf
+        bouldering:Pessoa,
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf bouldering:ReservaDeProjeto.mediatesDonoDoProjeto ] ;
+          owl:someValuesFrom bouldering:ReservaDeProjeto ] .
+
+bouldering:ReservaDeProjeto a owl:Class, gufo:Kind ;
+    rdfs:label "Reserva de projeto"@pt-br, "Project reservation"@en ;
+    rdfs:comment """A reserva de um projeto: o direito, reconhecido pela comunidade, de quem
+o abriu ou o trabalha ser o único a tentá-lo. Acaba com a primeira
+ascensão ou quando o dono libera o projeto.""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf
+        gufo:Relator,
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:ReservaDeProjeto.mediatesDonoDoProjeto ;
+          owl:onClass bouldering:DonoDoProjeto ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:ReservaDeProjeto.mediatesProjetoFechado ;
+          owl:onClass bouldering:ProjetoFechado ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+bouldering:GrauV a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "Grau V"@pt-br, "V grade"@en ;
+    rdfs:comment """Grau na escala V (Hueco): um inteiro não negativo escrito com o prefixo
+\"V\" -- V0, V1, V2... A escala é aberta: seu topo sobe quando alguém
+encadena algo mais difícil (já há V17). Graus intermediários, como V4/5
+ou V4+, não são valores da escala.""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf
+        gufo:QualityValue,
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:GrauV.numero ;
+          owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+
+bouldering:Boulder a owl:Class, gufo:Kind ;
+    rdfs:label "Boulder"@pt-br, "Boulder line"@en ;
+    rdfs:comment """Uma linha de escalada estabelecida pela comunidade sobre um bloco: um
+percurso convencionado, que começa em certas agarras (a \"saída\") e
+termina em outras (a \"virada\"). Também chamado de \"linha\"; em inglês,
+\"boulder problem\". É um objeto social, distinto do bloco -- um bloco tem
+vários boulders, e um boulder depende do bloco sem nunca mudar de bloco.
+A descrição é a instrução de como fazê-lo (\"saída em invertida e vira no
+Jaca com Mel\"). Exemplo: Jaca com Mel.""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf
+        gufo:FunctionalComplex,
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Boulder.descricao ;
+          owl:minCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Boulder.foiCriadoEm ;
+          owl:onClass bouldering:Abertura ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Boulder.foiConsolidadoPor ;
+          owl:onClass bouldering:PrimeiraAscensao ;
+          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Boulder.estaEm ;
+          owl:onClass bouldering:Bloco ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Boulder.comecaEm ;
+          owl:someValuesFrom bouldering:Agarra ],
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Boulder.terminaEm ;
+          owl:someValuesFrom bouldering:Agarra ],
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Boulder.caiEm ;
+          owl:someValuesFrom bouldering:ZonaDeQueda ] ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:unionOf ( bouldering:BoulderConsolidado bouldering:Projeto ) ] .
+
+bouldering:Projeto a owl:Class, gufo:Phase ;
+    rdfs:label "Projeto"@pt-br, "Project"@en ;
+    rdfs:comment """Boulder ainda não encadenado: ninguém o escalou do início ao fim. Também
+chamado de \"proj\".""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf bouldering:Boulder .
+
+bouldering:BoulderConsolidado a owl:Class, gufo:Phase ;
+    rdfs:label "Boulder consolidado"@pt-br, "Established boulder"@en ;
+    rdfs:comment "Boulder que já teve a primeira ascensão: foi \"encadenado\" ou \"mandado\"." ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf
+        bouldering:Boulder,
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf bouldering:Grau.inheresInBoulderConsolidado ] ;
+          owl:someValuesFrom bouldering:Grau ] .
+
+bouldering:Grau a owl:Class, gufo:Kind ;
+    rdfs:label "Grau"@pt-br, "Grade"@en ;
+    rdfs:comment """O grau de dificuldade de um boulder consolidado, segundo o consenso da
+comunidade. Nasce com a primeira ascensão, com o valor que o conquistador
+propôs, e pode ser revisto depois. Não é perceptível: ninguém vê um V5 na
+rocha; é uma avaliação feita a partir da experiência de quem o escalou.""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf
+        gufo:Quality,
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Grau.valor ;
+          owl:someValuesFrom bouldering:GrauV ],
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Grau.nasceuEm ;
+          owl:onClass bouldering:PrimeiraAscensao ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Grau.inheresInBoulderConsolidado ;
+          owl:onClass bouldering:BoulderConsolidado ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+bouldering:ProjetoFechado a owl:Class, gufo:Role ;
+    rdfs:label "Projeto fechado"@pt-br, "Closed project"@en ;
+    rdfs:comment """Boulder em projeto que alguém reservou para si: a comunidade reconhece
+que só ele o tenta até a primeira ascensão ou até liberá-lo.""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf
+        bouldering:Projeto,
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf bouldering:ReservaDeProjeto.mediatesProjetoFechado ] ;
+          owl:someValuesFrom bouldering:ReservaDeProjeto ] .
+
+bouldering:Problema a owl:Class, gufo:SubKind ;
+    rdfs:label "Problema"@pt-br, "Prescribed-move line"@en ;
+    rdfs:comment """Boulder definido também por uma regra de execução. Critério: a regra é
+uma condição de execução que não decorre das agarras de saída e de
+virada -- uma obrigação (\"tem que pular da agarra x para a y\", \"dá um
+bote na borda\") ou uma restrição (\"sem usar o batente\"). Se as agarras de
+saída e de virada bastam para definir a linha, ela é só um boulder. Todo
+problema é um boulder; nem todo boulder é um problema. A regra faz parte
+da identidade da linha -- sem ela seria outro boulder --, por isso é
+constante.""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf
+        bouldering:Boulder,
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Problema.regra ;
+          owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+
+bouldering:Travessia a owl:Class, gufo:SubKind ;
+    rdfs:label "Travessia"@pt-br, "Traverse"@en ;
+    rdfs:comment """Boulder que percorre o bloco predominantemente na horizontal. Em inglês,
+\"traverse\".""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf
+        bouldering:Boulder,
+        [ a owl:Restriction ;
+          owl:onProperty bouldering:Travessia.sentido ;
+          owl:onClass bouldering:SentidoDaTravessia ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+bouldering:SentidoDaTravessia a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "Sentido da travessia"@pt-br, "Traverse direction"@en ;
+    rdfs:comment "Sentido em que a travessia percorre o bloco, visto de frente para a face." ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf gufo:QualityValue ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:oneOf (
+                              bouldering:SentidoDaTravessia.direitaParaEsquerda
+                              bouldering:SentidoDaTravessia.esquerdaParaDireita
+                          ) ] .
+
+bouldering:SentidoDaTravessia.esquerdaParaDireita a
+        owl:NamedIndividual,
+        bouldering:SentidoDaTravessia ;
+    rdfs:label "esquerdaParaDireita" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> .
+
+bouldering:SentidoDaTravessia.direitaParaEsquerda a
+        owl:NamedIndividual,
+        bouldering:SentidoDaTravessia ;
+    rdfs:label "direitaParaEsquerda" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        bouldering:SentidoDaTravessia.direitaParaEsquerda
+        bouldering:SentidoDaTravessia.esquerdaParaDireita
+    ) .
+
+bouldering:Highball a owl:Class, gufo:SubKind ;
+    rdfs:label "Highball"@pt-br, "Highball"@en ;
+    rdfs:comment """Boulder alto, em que uma queda das partes finais tem consequência grave
+mesmo com crashpads. A comunidade usa o termo em inglês.""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:subClassOf bouldering:Boulder .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( bouldering:PrimeiraAscensao bouldering:Repeticao ) .
+
+bouldering:Croqui.titulo a owl:DatatypeProperty ;
+    rdfs:label "titulo" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Croqui ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+bouldering:Croqui.edicao a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "edicao" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Croqui ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+bouldering:Croqui.ano a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "ano" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Croqui ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+bouldering:FichaDoBoulder.grau a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "grau" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:FichaDoBoulder ;
+    rdfs:range bouldering:GrauV ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+bouldering:Marcacao.numero a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "numero" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Marcacao ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+bouldering:AreaDeEscalada.nome a owl:DatatypeProperty ;
+    rdfs:label "nome" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:AreaDeEscalada ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+bouldering:Complexo.nome a owl:DatatypeProperty ;
+    rdfs:label "nome" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Complexo ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+bouldering:Bloco.nome a owl:DatatypeProperty ;
+    rdfs:label "nome" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Bloco ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+bouldering:Agarra.nome a owl:DatatypeProperty ;
+    rdfs:label "nome" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Agarra ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+bouldering:ZonaDeQueda.base a owl:ObjectProperty ;
+    rdfs:label "base" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:ZonaDeQueda ;
+    rdfs:range bouldering:CondicaoDaBase ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+bouldering:Pessoa.nome a owl:DatatypeProperty ;
+    rdfs:label "nome" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Pessoa ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+bouldering:Pessoa.apelidos a owl:DatatypeProperty ;
+    rdfs:label "apelidos" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Pessoa ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+bouldering:Abertura.ano a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "ano" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Abertura ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+bouldering:Ascensao.ano a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "ano" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Ascensao ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+bouldering:PrimeiraAscensao.grauProposto a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "grauProposto" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:PrimeiraAscensao ;
+    rdfs:range bouldering:GrauV ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+bouldering:Repeticao.grauSugerido a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "grauSugerido" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Repeticao ;
+    rdfs:range bouldering:GrauV ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+bouldering:RevisaoDeGrau.ano a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "ano" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:RevisaoDeGrau ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+bouldering:RevisaoDeGrau.grauAnterior a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "grauAnterior" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:RevisaoDeGrau ;
+    rdfs:range bouldering:GrauV ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+bouldering:RevisaoDeGrau.grauNovo a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "grauNovo" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:RevisaoDeGrau ;
+    rdfs:range bouldering:GrauV ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+bouldering:GrauV.numero a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "numero" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:GrauV ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf gufo:hasValueComponent .
+
+bouldering:Boulder.nome a owl:DatatypeProperty ;
+    rdfs:label "nome" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Boulder ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+bouldering:Boulder.descricao a owl:DatatypeProperty ;
+    rdfs:label "descricao" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Boulder ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+bouldering:Grau.valor a owl:ObjectProperty ;
+    rdfs:label "valor" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Grau ;
+    rdfs:range bouldering:GrauV ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+bouldering:Problema.regra a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "regra" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Problema ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+bouldering:Travessia.sentido a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "sentido" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Travessia ;
+    rdfs:range bouldering:SentidoDaTravessia ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+bouldering:Croqui.hasComponentFichaDoBoulder a owl:ObjectProperty ;
+    rdfs:label "Croqui.hasComponentFichaDoBoulder" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Croqui ;
+    rdfs:range bouldering:FichaDoBoulder ;
+    rdfs:subPropertyOf [ owl:inverseOf gufo:isComponentOf ] .
+
+bouldering:Croqui.hasComponentFotoDoCroqui a owl:ObjectProperty ;
+    rdfs:label "Croqui.hasComponentFotoDoCroqui" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Croqui ;
+    rdfs:range bouldering:FotoDoCroqui ;
+    rdfs:subPropertyOf [ owl:inverseOf gufo:isComponentOf ] .
+
+bouldering:Croqui.cobre a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "cobre" ;
+    rdfs:comment "O croqui descreve uma área de escalada." ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Croqui ;
+    rdfs:range bouldering:AreaDeEscalada .
+
+bouldering:FichaDoBoulder.descreve a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "descreve" ;
+    rdfs:comment "A ficha descreve um boulder." ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:FichaDoBoulder ;
+    rdfs:range bouldering:Boulder .
+
+bouldering:FotoDoCroqui.hasComponentMarcacao a owl:ObjectProperty ;
+    rdfs:label "FotoDoCroqui.hasComponentMarcacao" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:FotoDoCroqui ;
+    rdfs:range bouldering:Marcacao ;
+    rdfs:subPropertyOf [ owl:inverseOf gufo:isComponentOf ] .
+
+bouldering:FotoDoCroqui.mostra a owl:ObjectProperty ;
+    rdfs:label "mostra" ;
+    rdfs:comment "A foto mostra o bloco." ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:FotoDoCroqui ;
+    rdfs:range bouldering:Bloco .
+
+bouldering:Marcacao.representa a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "representa" ;
+    rdfs:comment "A marcação representa o boulder." ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Marcacao ;
+    rdfs:range bouldering:Boulder .
+
+bouldering:AreaDeEscalada.hasCollectionMemberBloco a owl:ObjectProperty ;
+    rdfs:label "AreaDeEscalada.hasCollectionMemberBloco" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:AreaDeEscalada ;
+    rdfs:range bouldering:Bloco ;
+    rdfs:subPropertyOf [ owl:inverseOf gufo:isCollectionMemberOf ] .
+
+bouldering:Complexo.hasCollectionMemberBloco a owl:ObjectProperty ;
+    rdfs:label "Complexo.hasCollectionMemberBloco" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Complexo ;
+    rdfs:range bouldering:Bloco ;
+    rdfs:subPropertyOf [ owl:inverseOf gufo:isCollectionMemberOf ] .
+
+bouldering:Complexo.ficaEm a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "ficaEm" ;
+    rdfs:comment "O complexo fica em uma única área de escalada." ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Complexo ;
+    rdfs:range bouldering:AreaDeEscalada .
+
+bouldering:Bloco.hasComponentAgarra a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "Bloco.hasComponentAgarra" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Bloco ;
+    rdfs:range bouldering:Agarra ;
+    rdfs:subPropertyOf [ owl:inverseOf gufo:isComponentOf ] .
+
+bouldering:Pessoa.abriu a owl:ObjectProperty ;
+    rdfs:label "abriu" ;
+    rdfs:comment "Uma ou mais pessoas abriram o boulder." ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Pessoa ;
+    rdfs:range bouldering:Abertura ;
+    rdfs:subPropertyOf gufo:participatedIn .
+
+bouldering:Boulder.foiCriadoEm a
+        owl:ObjectProperty,
+        owl:FunctionalProperty,
+        owl:InverseFunctionalProperty ;
+    rdfs:label "foiCriadoEm" ;
+    rdfs:comment "A abertura fez o boulder existir." ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Boulder ;
+    rdfs:range bouldering:Abertura ;
+    rdfs:subPropertyOf gufo:wasCreatedIn .
+
+bouldering:Pessoa.realizou a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "realizou" ;
+    rdfs:comment "A pessoa escalou o boulder nesta ascensão." ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Pessoa ;
+    rdfs:range bouldering:Ascensao ;
+    rdfs:subPropertyOf gufo:participatedIn .
+
+bouldering:Boulder.foiEscaladoEm a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "foiEscaladoEm" ;
+    rdfs:comment "O boulder foi escalado nesta ascensão." ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Boulder ;
+    rdfs:range bouldering:Ascensao ;
+    rdfs:subPropertyOf gufo:participatedIn .
+
+bouldering:Boulder.foiConsolidadoPor a
+        owl:ObjectProperty,
+        owl:FunctionalProperty,
+        owl:InverseFunctionalProperty ;
+    rdfs:label "foiConsolidadoPor" ;
+    rdfs:comment "A primeira ascensão levou o boulder da fase de projeto à de consolidado." ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Boulder ;
+    rdfs:range bouldering:PrimeiraAscensao ;
+    rdfs:subPropertyOf bouldering:Boulder.foiEscaladoEm .
+
+bouldering:Grau.nasceuEm a
+        owl:ObjectProperty,
+        owl:FunctionalProperty,
+        owl:InverseFunctionalProperty ;
+    rdfs:label "nasceuEm" ;
+    rdfs:comment """A primeira ascensão fez existir o grau do boulder, com o valor que o
+conquistador propôs.""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Grau ;
+    rdfs:range bouldering:PrimeiraAscensao ;
+    rdfs:subPropertyOf gufo:wasCreatedIn .
+
+bouldering:Grau.foiRevistoEm a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "foiRevistoEm" ;
+    rdfs:comment "O grau mudou de valor nesta revisão." ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Grau ;
+    rdfs:range bouldering:RevisaoDeGrau .
+
+bouldering:Pessoa.propos a owl:ObjectProperty ;
+    rdfs:label "propos" ;
+    rdfs:comment """A pessoa propôs a revisão: em geral, quem achou uma beta nova. Pode não
+ter escalado o boulder -- o editor de um croqui que publica um decote já
+aceito também propõe.""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Pessoa ;
+    rdfs:range bouldering:RevisaoDeGrau ;
+    rdfs:subPropertyOf gufo:participatedIn .
+
+bouldering:ReservaDeProjeto.mediatesDonoDoProjeto a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "ReservaDeProjeto.mediatesDonoDoProjeto" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:ReservaDeProjeto ;
+    rdfs:range bouldering:DonoDoProjeto ;
+    rdfs:subPropertyOf gufo:mediates .
+
+bouldering:ReservaDeProjeto.mediatesProjetoFechado a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "ReservaDeProjeto.mediatesProjetoFechado" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:ReservaDeProjeto ;
+    rdfs:range bouldering:ProjetoFechado ;
+    rdfs:subPropertyOf gufo:mediates .
+
+bouldering:Boulder.estaEm a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "estaEm" ;
+    rdfs:comment "O boulder está traçado sobre um único bloco, do qual não muda." ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Boulder ;
+    rdfs:range bouldering:Bloco .
+
+bouldering:Boulder.comecaEm a owl:ObjectProperty ;
+    rdfs:label "comecaEm" ;
+    rdfs:comment "As agarras em que as mãos são postas no início (a \"saída\")." ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Boulder ;
+    rdfs:range bouldering:Agarra .
+
+bouldering:Boulder.terminaEm a owl:ObjectProperty ;
+    rdfs:label "terminaEm" ;
+    rdfs:comment "As agarras ou a borda onde o boulder termina (a \"virada\")." ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Boulder ;
+    rdfs:range bouldering:Agarra .
+
+bouldering:Boulder.caiEm a owl:ObjectProperty ;
+    rdfs:label "caiEm" ;
+    rdfs:comment "Quem cai deste boulder cai nesta zona." ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Boulder ;
+    rdfs:range bouldering:ZonaDeQueda .
+
+bouldering:Boulder.derivaDe a owl:ObjectProperty ;
+    rdfs:label "derivaDe" ;
+    rdfs:comment """O boulder é definido a partir de outro: tem a mesma saída ou a mesma
+virada, entra nele no meio do caminho, ou é ele com outra saída (por
+exemplo, a versão com saída sentada, \"SDS\").""" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Boulder ;
+    rdfs:range bouldering:Boulder .
+
+bouldering:Grau.inheresInBoulderConsolidado a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "Grau.inheresInBoulderConsolidado" ;
+    rdfs:isDefinedBy <https://example.org/ontologies/bouldering> ;
+    rdfs:domain bouldering:Grau ;
+    rdfs:range bouldering:BoulderConsolidado ;
+    rdfs:subPropertyOf gufo:inheresIn .
+
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        bouldering:Abertura
+        bouldering:Agarra
+        bouldering:AreaDeEscalada
+        bouldering:Ascensao
+        bouldering:Bloco
+        bouldering:Boulder
+        bouldering:Complexo
+        bouldering:Croqui
+        bouldering:FichaDoBoulder
+        bouldering:FotoDoCroqui
+        bouldering:Grau
+        bouldering:Marcacao
+        bouldering:Pessoa
+        bouldering:ReservaDeProjeto
+        bouldering:RevisaoDeGrau
+        bouldering:ZonaDeQueda
+    ) .
+
+dcterms:creator a owl:AnnotationProperty .
+
+dcterms:description a owl:AnnotationProperty .
+
+dcterms:title a owl:AnnotationProperty .
+
+vann:preferredNamespacePrefix a owl:AnnotationProperty .
+
+vann:preferredNamespaceUri a owl:AnnotationProperty .

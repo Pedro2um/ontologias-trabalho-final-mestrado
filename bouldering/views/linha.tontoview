@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "content": {
+    "scope": "file",
+    "showExternalReferences": true,
+    "showDatatypes": true,
+    "showGensets": true,
+    "derivedMaterialMode": "both"
+  },
+  "display": {
+    "taxonomyOnly": false,
+    "partonomyOnly": false,
+    "routing": "straight",
+    "fontFamily": "sans",
+    "fontSize": "medium",
+    "showAttributes": true,
+    "showCardinalities": true,
+    "showExactlyOne": false,
+    "showRelationNames": true,
+    "showRelationStereotypes": true,
+    "showEndDecorations": true,
+    "showRoleNames": true,
+    "showColors": true,
+    "transparentBackground": false,
+    "showLegend": false,
+    "showPackageGroups": true,
+    "qualifyNames": false
+  },
+  "layout": {
+    "direction": "DOWN",
+    "associationDistance": 100,
+    "nodeSpacing": 60,
+    "rankSpacing": 100,
+    "groupByPackage": false
+  },
+  "nodes": {
+    "linha::GrauV": {
+      "x": 202,
+      "y": 32
+    },
+    "linha::Boulder": {
+      "x": 1013,
+      "y": 12
+    },
+    "geografia::Bloco": {
+      "x": 1669,
+      "y": 270
+    },
+    "geografia::Agarra": {
+      "x": 1261,
+      "y": 270
+    },
+    "geografia::ZonaDeQueda": {
+      "x": 442,
+      "y": 270
+    },
+    "linha::Projeto": {
+      "x": 668,
+      "y": 283
+    },
+    "linha::BoulderConsolidado": {
+      "x": 12,
+      "y": 270
+    },
+    "linha::Grau": {
+      "x": 18,
+      "y": 29
+    },
+    "linha::ProjetoFechado": {
+      "x": 665,
+      "y": 487
+    },
+    "linha::Problema": {
+      "x": 1464,
+      "y": 270
+    },
+    "linha::Travessia": {
+      "x": 969,
+      "y": 270
+    },
+    "linha::SentidoDaTravessia": {
+      "x": 1002,
+      "y": 412
+    },
+    "linha::Highball": {
+      "x": 244,
+      "y": 270
+    }
+  },
+  "edges": {}
+}

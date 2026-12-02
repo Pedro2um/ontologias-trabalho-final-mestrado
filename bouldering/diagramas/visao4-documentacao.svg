@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-22 -42 583 707" width="583" height="707">
+<style>
+/* Everything that is text, before anything specialises it. The label layer sits
+   above the boxes and outside every other group, so a rule that reached labels
+   through their edge stopped reaching them the day they were lifted out of it --
+   and an SVG with no font-family on a text element falls back to a 16px serif.
+   Stated once at the top, no layer can lose it again. */
+text {
+    font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+    font-stretch: normal;
+    font-size: 11px;
+    fill: #1f1c17;
+    font-variant-numeric: tabular-nums;
+}
+
+.tv-node rect { stroke: #4a453c; stroke-width: 1; }
+.tv-node text { fill: #1f1c17; }
+.tv-name { font-weight: 600; font-size: 13px; letter-spacing: 0.005em; }
+.tv-tagged-value { font-size: 12px; }
+.tv-legend text { font-size: 13px; fill: #1f1c17; }
+.tv-stereotype { font-size: 11px; fill-opacity: 0.72; letter-spacing: 0.01em; }
+.tv-attribute { font-size: 12px; }
+.tv-edge path { fill: none; stroke: #4a453c; stroke-width: 1.2; }
+/* A tree is drawn as separate strokes -- stem, bus, one path per leg -- that
+   meet end to end. Butt caps stop each one dead on the shared point, so where
+   the bus ends and a leg turns down neither covers the outer corner, and the
+   joint shows a bite out of it. A square cap reaches half a stroke past the end,
+   which is exactly that corner; elsewhere it lands inside another stroke or
+   under the box the leg runs to. */
+.tv-tree path { stroke-linecap: square; }
+.tv-end { fill: #6e6658; }
+/* No letter-spacing on a label drawn with a halo: WebKit places letter-spaced
+   SVG text glyph by glyph and then draws no halo, so in Safari, and in an
+   exported SVG opened in Preview, the line ran through the label and its
+   letters came out uneven. Chromium and Firefox never showed it. */
+.tv-edge-stereotype { font-size: 9.5px; fill-opacity: 0.78; }
+.tv-marker { fill: #ffffff; stroke: #4a453c; stroke-width: 1.2; }
+.tv-arrow { fill: none; stroke: #4a453c; stroke-width: 1.2; }
+.tv-reading { fill: #1f1c17; stroke: none; }
+.tv-lock { fill: none; stroke: #6e6658; stroke-width: 1.1; stroke-linecap: round; }
+.tv-lock rect { fill: #f7f6f2; }
+.tv-group rect { fill: none; stroke: #6e6658; stroke-dasharray: 4 3; }
+.tv-group text { font-size: 11px; fill: #6e6658; }
+.tv-ontology rect { fill: none; stroke: #4a453c; stroke-width: 1.2; stroke-dasharray: none; }
+.tv-ontology text { font-weight: 600; font-size: 13px; fill: #1f1c17; }
+.tv-location { font-size: 12px; fill-opacity: 0.72; }
+.tv-selected rect { stroke: #1f5c5c; stroke-width: 2.5; }
+/* The second selector is for a leg of a shared tree, which carries its own id
+   and so is chosen as itself rather than through a group around it. */
+.tv-selected path, path.tv-selected { stroke: #1f5c5c; stroke-width: 2.2; }
+.tv-unresolved rect { stroke-dasharray: 5 3; }
+.tv-external rect { stroke-dasharray: 2 2; }
+.tv-open-packages { cursor: pointer; }
+.tv-open-packages circle { fill: #ffffff; stroke: #1f5c5c; stroke-width: 1.2; }
+.tv-open-packages path { fill: none; stroke: #1f5c5c; stroke-width: 1.4; stroke-linecap: round; pointer-events: none; }
+.tv-open-packages:hover circle { fill: #1f5c5c; }
+.tv-open-packages:hover path { stroke: #ffffff; }
+</style>
+<rect x="-22" y="-42" width="583" height="707" fill="#f7f6f2"/>
+<g class="tv-group" data-group="pkg:documentacao"><rect x="161" y="-26" width="384" height="491" rx="4"/><text x="169" y="-12">documentacao</text></g><g class="tv-group" data-group="pkg:geografia"><rect x="-6" y="175" width="157" height="290" rx="4"/><text x="2" y="189">geografia</text></g><g class="tv-group" data-group="pkg:linha"><rect x="204" y="509" width="149" height="140" rx="4"/><text x="212" y="523">linha</text></g><g class="tv-edge" data-edge="rel:documentacao::Croqui-&gt;geografia::AreaDeEscalada::cobre"><title>O croqui descreve uma área de escalada.</title><path d="M 245 113 L 245 163 L 71 163 L 71 213"/></g><g class="tv-edge" data-edge="rel:documentacao::FichaDoBoulder-&gt;linha::Boulder::descreve"><title>A ficha descreve um boulder.</title><path d="M 387 414 L 361 414 L 361 589 L 335 589"/></g><g class="tv-edge" data-edge="rel:documentacao::FotoDoCroqui-&gt;geografia::Bloco::mostra"><title>A foto mostra o bloco.</title><path d="M 190 251 L 162 251 L 162 414 L 133 414"/></g><g class="tv-edge" data-edge="rel:documentacao::Marcacao-&gt;linha::Boulder::representa"><title>A marcação representa o boulder.</title><path d="M 275 447 L 275 547"/></g><g class="tv-edge" data-edge="rel:documentacao::Croqui-&gt;documentacao::FichaDoBoulder:componenthood:"><path d="M 245 113 L 245 247 L 457 247 L 457 380"/><polygon class="tv-marker" points="245,113 239,121 245,129 251,121"/></g><g class="tv-edge" data-edge="rel:documentacao::Croqui-&gt;documentacao::FotoDoCroqui:componenthood:"><path d="M 244 113 L 244 230"/><polygon class="tv-marker" points="244,113 238,121 244,129 250,121"/></g><g class="tv-edge" data-edge="rel:documentacao::FotoDoCroqui-&gt;documentacao::Marcacao:componenthood:"><path d="M 246 272 L 246 380"/><polygon class="tv-marker" points="246,272 240,280 246,288 252,280"/></g><g class="tv-node" data-node="documentacao::Croqui"><title>Guia de escalada de uma área, publicado em edições, com uma ficha para
+cada boulder e fotos anotadas. Também chamado de &quot;guia&quot;; em inglês,
+&quot;topo&quot;. É um objeto de informação (UFO-C). Exemplo: Croqui do Morro do
+Moreno, 1ª edição.
+
+*pt-br* Croqui · *en* Topo</title><rect x="179" y="12" width="131" height="101" rx="3" fill="#FF99A3"/><text class="tv-stereotype" x="244.5" y="27" text-anchor="middle">«kind»</text><text class="tv-name" x="244.5" y="44" text-anchor="middle">Croqui</text><line x1="179" y1="54" x2="310" y2="54" stroke="#4a453c" stroke-width="1"/><text class="tv-attribute" x="187" y="70">titulo: string</text><text class="tv-attribute" x="187" y="87">edicao: const number</text><text class="tv-attribute" x="187" y="104">ano: const number</text></g><g class="tv-node tv-external" data-node="geografia::AreaDeEscalada"><title>Lugar reconhecido pela comunidade de escalada como destino de bouldering,
+cujos membros são os blocos escaláveis nele. Também chamado de &quot;pico&quot;.
+Exemplo: Morro do Moreno.
+
+*pt-br* Área de escalada · *en* Climbing area</title><rect x="12" y="213" width="118" height="67" rx="3" fill="#FF99A3"/><text class="tv-stereotype" x="71" y="228" text-anchor="middle">«collective»</text><text class="tv-name" x="71" y="245" text-anchor="middle">AreaDeEscalada</text><line x1="12" y1="255" x2="130" y2="255" stroke="#4a453c" stroke-width="1"/><text class="tv-attribute" x="20" y="271">nome: string</text></g><g class="tv-node" data-node="documentacao::FichaDoBoulder"><title>O trecho de uma edição do croqui dedicado a um boulder: nome, grau,
+descrição e crédito de primeira ascensão (&quot;Jaca com Mel - V0 / Saída de
+agarra boa e vira na direita / (Treme Treme, 2023)&quot;). O grau da ficha é o
+grau que essa edição dá ao boulder: o consenso da comunidade, para um
+boulder consolidado, ou uma estimativa, para um projeto -- e um projeto
+pode não ter grau. Como cada edição tem suas fichas, uma revisão de grau
+numa edição nova não apaga a anterior.
+
+*pt-br* Ficha do boulder · *en* Topo entry</title><rect x="387" y="380" width="140" height="67" rx="3" fill="#FF99A3"/><text class="tv-stereotype" x="457" y="395" text-anchor="middle">«kind»</text><text class="tv-name" x="457" y="412" text-anchor="middle">FichaDoBoulder</text><line x1="387" y1="422" x2="527" y2="422" stroke="#4a453c" stroke-width="1"/><text class="tv-attribute" x="395" y="438">grau: const GrauV [0..1]</text></g><g class="tv-node tv-external" data-node="linha::Boulder"><title>Uma linha de escalada estabelecida pela comunidade sobre um bloco: um
+percurso convencionado, que começa em certas agarras (a &quot;saída&quot;) e
+termina em outras (a &quot;virada&quot;). Também chamado de &quot;linha&quot;; em inglês,
+&quot;boulder problem&quot;. É um objeto social, distinto do bloco -- um bloco tem
+vários boulders, e um boulder depende do bloco sem nunca mudar de bloco.
+A descrição é a instrução de como fazê-lo (&quot;saída em invertida e vira no
+Jaca com Mel&quot;). Exemplo: Jaca com Mel.
+
+*pt-br* Boulder · *en* Boulder line</title><rect x="222" y="547" width="113" height="84" rx="3" fill="#FF99A3"/><text class="tv-stereotype" x="278.5" y="562" text-anchor="middle">«kind»</text><text class="tv-name" x="278.5" y="579" text-anchor="middle">Boulder</text><line x1="222" y1="589" x2="335" y2="589" stroke="#4a453c" stroke-width="1"/><text class="tv-attribute" x="230" y="605">nome: string [0..1]</text><text class="tv-attribute" x="230" y="622">descricao: string</text></g><g class="tv-node" data-node="documentacao::FotoDoCroqui"><title>Fotografia de um bloco, publicada no croqui com os boulders desenhados
+por cima.
+
+*pt-br* Foto do croqui · *en* Topo photograph</title><rect x="190" y="230" width="108" height="42" rx="3" fill="#FF99A3"/><text class="tv-stereotype" x="244" y="245" text-anchor="middle">«kind»</text><text class="tv-name" x="244" y="262" text-anchor="middle">FotoDoCroqui</text></g><g class="tv-node tv-external" data-node="geografia::Bloco"><title>Bloco de rocha individual: o objeto físico sobre o qual os boulders são
+escalados. Também chamado de &quot;pedra&quot;. Em inglês, &quot;boulder&quot; designa a
+rocha; aqui a rocha é sempre &quot;bloco&quot;, e &quot;boulder&quot; é a linha. Pertence a
+uma área e, opcionalmente, a um complexo -- há blocos isolados, fora de
+qualquer complexo. Exemplo: Bloco da Jaqueira.
+
+*pt-br* Bloco · *en* Boulder (rock)</title><rect x="25" y="380" width="108" height="67" rx="3" fill="#FF99A3"/><text class="tv-stereotype" x="79" y="395" text-anchor="middle">«kind»</text><text class="tv-name" x="79" y="412" text-anchor="middle">Bloco</text><line x1="25" y1="422" x2="133" y2="422" stroke="#4a453c" stroke-width="1"/><text class="tv-attribute" x="33" y="438">nome: string</text></g><g class="tv-node" data-node="documentacao::Marcacao"><title>Traçado desenhado sobre uma foto do croqui que indica o percurso de um
+boulder, do início ao fim, identificado por um número. O número é da
+marcação, e não do boulder: o mesmo boulder pode ter outro número em
+outra foto. A cor do traçado não é modelada: é uma convenção gráfica de
+cada publicação.
+
+*pt-br* Marcação · *en* Line marking</title><rect x="193" y="380" width="134" height="67" rx="3" fill="#FF99A3"/><text class="tv-stereotype" x="260" y="395" text-anchor="middle">«kind»</text><text class="tv-name" x="260" y="412" text-anchor="middle">Marcacao</text><line x1="193" y1="422" x2="327" y2="422" stroke="#4a453c" stroke-width="1"/><text class="tv-attribute" x="201" y="438">numero: const number</text></g><g class="tv-labels"><text class="tv-edge-stereotype" data-for="rel:documentacao::Croqui-&gt;documentacao::FichaDoBoulder:componenthood:" x="350.5" y="251" text-anchor="middle" paint-order="stroke" stroke="#f7f6f2" stroke-width="3" stroke-linejoin="round">«componenthood»</text><g class="tv-lock" data-for="rel:documentacao::Croqui-&gt;documentacao::FichaDoBoulder:componenthood:" transform="translate(254, 122)" aria-label="not const"><title>this end may change (not const)</title><path d="M 1.4 4.6 V 2.9 a 2.5 2.5 0 0 1 5 0"/><rect x="2.8" y="4.6" width="6.8" height="5.4" rx="1.3" stroke="#6e6658"/></g><text class="tv-end" data-for="rel:documentacao::Croqui-&gt;documentacao::FichaDoBoulder:componenthood:" x="474.3" y="371" text-anchor="middle" paint-order="stroke" stroke="#f7f6f2" stroke-width="3" stroke-linejoin="round">1..*</text><text class="tv-end" data-for="rel:documentacao::Croqui-&gt;documentacao::FichaDoBoulder:componenthood:" x="417.7" y="371" text-anchor="middle" paint-order="stroke" stroke="#f7f6f2" stroke-width="3" stroke-linejoin="round">fichas</text><g class="tv-lock" data-for="rel:documentacao::Croqui-&gt;documentacao::FichaDoBoulder:componenthood:" transform="translate(437, 363)" aria-label="not const"><title>this end may change (not const)</title><path d="M 1.4 4.6 V 2.9 a 2.5 2.5 0 0 1 5 0"/><rect x="2.8" y="4.6" width="6.8" height="5.4" rx="1.3" stroke="#6e6658"/></g><text class="tv-edge-stereotype" data-for="rel:documentacao::Croqui-&gt;documentacao::FotoDoCroqui:componenthood:" x="244" y="179.5" text-anchor="middle" paint-order="stroke" stroke="#f7f6f2" stroke-width="3" stroke-linejoin="round">«componenthood»</text><g class="tv-lock" data-for="rel:documentacao::Croqui-&gt;documentacao::FotoDoCroqui:componenthood:" transform="translate(220, 122)" aria-label="not const"><title>this end may change (not const)</title><path d="M 1.4 4.6 V 2.9 a 2.5 2.5 0 0 1 5 0"/><rect x="2.8" y="4.6" width="6.8" height="5.4" rx="1.3" stroke="#6e6658"/></g><text class="tv-end" data-for="rel:documentacao::Croqui-&gt;documentacao::FotoDoCroqui:componenthood:" x="261.3" y="221" text-anchor="middle" paint-order="stroke" stroke="#f7f6f2" stroke-width="3" stroke-linejoin="round">1..*</text><text class="tv-end" data-for="rel:documentacao::Croqui-&gt;documentacao::FotoDoCroqui:componenthood:" x="207.6" y="221" text-anchor="middle" paint-order="stroke" stroke="#f7f6f2" stroke-width="3" stroke-linejoin="round">fotos</text><g class="tv-lock" data-for="rel:documentacao::Croqui-&gt;documentacao::FotoDoCroqui:componenthood:" transform="translate(224, 213)" aria-label="not const"><title>this end may change (not const)</title><path d="M 1.4 4.6 V 2.9 a 2.5 2.5 0 0 1 5 0"/><rect x="2.8" y="4.6" width="6.8" height="5.4" rx="1.3" stroke="#6e6658"/></g><text class="tv-edge-stereotype" data-for="rel:documentacao::FotoDoCroqui-&gt;documentacao::Marcacao:componenthood:" x="246" y="334" text-anchor="middle" paint-order="stroke" stroke="#f7f6f2" stroke-width="3" stroke-linejoin="round">«componenthood»</text><g class="tv-lock" data-for="rel:documentacao::FotoDoCroqui-&gt;documentacao::Marcacao:componenthood:" transform="translate(222, 281)" aria-label="not const"><title>this end may change (not const)</title><path d="M 1.4 4.6 V 2.9 a 2.5 2.5 0 0 1 5 0"/><rect x="2.8" y="4.6" width="6.8" height="5.4" rx="1.3" stroke="#6e6658"/></g><text class="tv-end" data-for="rel:documentacao::FotoDoCroqui-&gt;documentacao::Marcacao:componenthood:" x="228.7" y="371" text-anchor="middle" paint-order="stroke" stroke="#f7f6f2" stroke-width="3" stroke-linejoin="round">1..*</text><text class="tv-end" data-for="rel:documentacao::FotoDoCroqui-&gt;documentacao::Marcacao:componenthood:" x="281.4" y="371" text-anchor="middle" paint-order="stroke" stroke="#f7f6f2" stroke-width="3" stroke-linejoin="round">marcacoes</text><g class="tv-lock" data-for="rel:documentacao::FotoDoCroqui-&gt;documentacao::Marcacao:componenthood:" transform="translate(311.7, 363)" aria-label="not const"><title>this end may change (not const)</title><path d="M 1.4 4.6 V 2.9 a 2.5 2.5 0 0 1 5 0"/><rect x="2.8" y="4.6" width="6.8" height="5.4" rx="1.3" stroke="#6e6658"/></g><text data-for="rel:documentacao::Marcacao-&gt;linha::Boulder::representa" x="270.5" y="505" text-anchor="middle" paint-order="stroke" stroke="#f7f6f2" stroke-width="3" stroke-linejoin="round">representa</text><polygon class="tv-reading" points="302.3,505 298.9,498 305.7,498"/><text class="tv-end" data-for="rel:documentacao::Marcacao-&gt;linha::Boulder::representa" x="286.9" y="464" text-anchor="middle" paint-order="stroke" stroke="#f7f6f2" stroke-width="3" stroke-linejoin="round">*</text><g class="tv-lock" data-for="rel:documentacao::Marcacao-&gt;linha::Boulder::representa" transform="translate(251, 456)" aria-label="not const"><title>this end may change (not const)</title><path d="M 1.4 4.6 V 2.9 a 2.5 2.5 0 0 1 5 0"/><rect x="2.8" y="4.6" width="6.8" height="5.4" rx="1.3" stroke="#6e6658"/></g><text data-for="rel:documentacao::FichaDoBoulder-&gt;linha::Boulder::descreve" x="356.5" y="509.5" text-anchor="middle" paint-order="stroke" stroke="#f7f6f2" stroke-width="3" stroke-linejoin="round">descreve</text><polygon class="tv-reading" points="384.7,509.5 381.3,502.5 388.1,502.5"/><text class="tv-end" data-for="rel:documentacao::FichaDoBoulder-&gt;linha::Boulder::descreve" x="374" y="400.5" text-anchor="middle" paint-order="stroke" stroke="#f7f6f2" stroke-width="3" stroke-linejoin="round">*</text><g class="tv-lock" data-for="rel:documentacao::FichaDoBoulder-&gt;linha::Boulder::descreve" transform="translate(366.5, 419.5)" aria-label="not const"><title>this end may change (not const)</title><path d="M 1.4 4.6 V 2.9 a 2.5 2.5 0 0 1 5 0"/><rect x="2.8" y="4.6" width="6.8" height="5.4" rx="1.3" stroke="#6e6658"/></g><text data-for="rel:documentacao::FotoDoCroqui-&gt;geografia::Bloco::mostra" x="157.5" y="341" text-anchor="middle" paint-order="stroke" stroke="#f7f6f2" stroke-width="3" stroke-linejoin="round">mostra</text><polygon class="tv-reading" points="179.8,341 176.4,334 183.2,334"/><text class="tv-end" data-for="rel:documentacao::FotoDoCroqui-&gt;geografia::Bloco::mostra" x="177" y="237.5" text-anchor="middle" paint-order="stroke" stroke="#f7f6f2" stroke-width="3" stroke-linejoin="round">*</text><g class="tv-lock" data-for="rel:documentacao::FotoDoCroqui-&gt;geografia::Bloco::mostra" transform="translate(169.5, 256.5)" aria-label="not const"><title>this end may change (not const)</title><path d="M 1.4 4.6 V 2.9 a 2.5 2.5 0 0 1 5 0"/><rect x="2.8" y="4.6" width="6.8" height="5.4" rx="1.3" stroke="#6e6658"/></g><text class="tv-end" data-for="rel:documentacao::FotoDoCroqui-&gt;geografia::Bloco::mostra" x="146" y="400.5" text-anchor="middle" paint-order="stroke" stroke="#f7f6f2" stroke-width="3" stroke-linejoin="round">1..*</text><text data-for="rel:documentacao::Croqui-&gt;geografia::AreaDeEscalada::cobre" x="162.5" y="167" text-anchor="middle" paint-order="stroke" stroke="#f7f6f2" stroke-width="3" stroke-linejoin="round">cobre</text><polygon class="tv-reading" points="139.8,163.5 146.8,160.1 146.8,166.9"/><text class="tv-end" data-for="rel:documentacao::Croqui-&gt;geografia::AreaDeEscalada::cobre" x="256.9" y="149" text-anchor="middle" paint-order="stroke" stroke="#f7f6f2" stroke-width="3" stroke-linejoin="round">*</text><g class="tv-lock" data-for="rel:documentacao::Croqui-&gt;geografia::AreaDeEscalada::cobre" transform="translate(221, 141)" aria-label="not const"><title>this end may change (not const)</title><path d="M 1.4 4.6 V 2.9 a 2.5 2.5 0 0 1 5 0"/><rect x="2.8" y="4.6" width="6.8" height="5.4" rx="1.3" stroke="#6e6658"/></g></g></svg>

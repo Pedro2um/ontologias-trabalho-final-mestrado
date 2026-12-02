@@ -1,0 +1,126 @@
+package historico in bouldering
+use linha
+
+/// Uma pessoa, no sentido corrente. A comunidade a conhece muitas vezes por
+/// apelidos, e um mesmo escalador aparece ora pelo nome, ora pelo apelido
+/// ("Treme Treme" é Gabriel Rezende).
+/// @label:pt-br Pessoa
+/// @label:en Person
+kind Pessoa {
+    nome: string
+    apelidos: string [*]
+}
+
+/// A abertura de um boulder: alguém identificou a linha, limpou a rocha e a
+/// propôs. É o que faz o boulder existir, ainda como projeto. Também se diz
+/// "abrir a linha". Na escalada esportiva, "conquistar uma via" significa
+/// abri-la; no bouldering, e nesta ontologia, conquistar é fazer a primeira
+/// ascensão, por isso a abertura não se chama conquista.
+/// @label:pt-br Abertura
+/// @label:en Line opening
+event Abertura {
+    ano: const number
+}
+
+/// Uma escalada bem-sucedida de um boulder do início ao fim, sem cair, por
+/// uma pessoa. Também se diz "encadenar" ou "mandar"; em inglês, "send".
+/// @label:pt-br Ascensão
+/// @label:en Ascent
+event Ascensao {
+    ano: const number
+}
+
+/// A primeira ascensão de um boulder. Também chamada de "FA", do inglês
+/// "first ascent". O conquistador propõe nela o grau.
+/// @label:pt-br Primeira ascensão
+/// @label:en First ascent
+subkind PrimeiraAscensao specializes Ascensao {
+    grauProposto: const GrauV
+}
+
+/// Uma ascensão posterior à primeira. Em inglês, "repeat". O repetidor pode
+/// sugerir outro grau.
+/// @label:pt-br Repetição
+/// @label:en Repeat ascent
+subkind Repeticao specializes Ascensao {
+    grauSugerido: const GrauV [0..1]
+}
+
+disjoint complete genset ordemDaAscensao where PrimeiraAscensao, Repeticao specializes Ascensao
+
+/// Uma ou mais pessoas abriram o boulder.
+@participation relation Pessoa (const) [1..*] -- abriu -- [0..*] (addOnly) Abertura
+
+/// A abertura fez o boulder existir.
+@creation relation Boulder (const) [1] -- foiCriadoEm -- [1] (const) Abertura
+
+/// A pessoa escalou o boulder nesta ascensão.
+@participation relation Pessoa (const) [1] -- realizou -- [0..*] (addOnly) Ascensao
+
+/// O boulder foi escalado nesta ascensão.
+@participation relation Boulder (const) [1] -- foiEscaladoEm -- [0..*] (addOnly) Ascensao
+
+/// A primeira ascensão levou o boulder da fase de projeto à de consolidado.
+@change relation Boulder (const) [1] -- foiConsolidadoPor -- [0..1] (addOnly) PrimeiraAscensao specializes Boulder.foiEscaladoEm
+
+/// Pessoa que já escalou algum boulder.
+/// @label:pt-br Escalador
+/// @label:en Climber
+historicalRole Escalador specializes Pessoa derivedFrom Pessoa.realizou
+
+/// Pessoa que fez a primeira ascensão de algum boulder: quem "fez a FA".
+/// Não confundir com o conquistador de uma via esportiva, que é quem a abre
+/// (aqui, o Abridor).
+/// @label:pt-br Conquistador
+/// @label:en First ascensionist
+historicalRole Conquistador specializes Escalador derivedFrom PrimeiraAscensao
+
+/// Pessoa que repetiu algum boulder depois da primeira ascensão.
+/// @label:pt-br Repetidor
+/// @label:en Repeater
+historicalRole Repetidor specializes Escalador derivedFrom Repeticao
+
+/// Pessoa que abriu algum boulder: quem "abriu a linha".
+/// @label:pt-br Abridor
+/// @label:en Line opener
+historicalRole Abridor specializes Pessoa derivedFrom Abertura
+
+/// A primeira ascensão fez existir o grau do boulder, com o valor que o
+/// conquistador propôs.
+@creation relation Grau (const) [1] -- nasceuEm -- [1] (const) PrimeiraAscensao
+
+/// Uma mudança do grau de consenso de um boulder, que a comunidade aceitou:
+/// subir o grau ("upgrade") ou descê-lo ("decotar", "downgrade"). O caso
+/// típico é a descoberta de uma beta nova, um jeito mais fácil de fazer o
+/// boulder, que leva a decotar o grau. Uma repetição só sugere um grau; a
+/// revisão é o que muda o consenso.
+/// @label:pt-br Revisão de grau
+/// @label:en Grade revision
+event RevisaoDeGrau {
+    ano: const number
+    grauAnterior: const GrauV
+    grauNovo: const GrauV
+}
+
+/// O grau mudou de valor nesta revisão.
+@change relation Grau (const) [1] -- foiRevistoEm -- [0..*] (addOnly) RevisaoDeGrau
+
+/// A pessoa propôs a revisão: em geral, quem achou uma beta nova. Pode não
+/// ter escalado o boulder -- o editor de um croqui que publica um decote já
+/// aceito também propõe.
+@participation relation Pessoa (const) [1..*] -- propos -- [0..*] (addOnly) RevisaoDeGrau
+
+/// Pessoa que reservou um projeto para si.
+/// @label:pt-br Dono do projeto
+/// @label:en Project holder
+role DonoDoProjeto specializes Pessoa
+
+/// A reserva de um projeto: o direito, reconhecido pela comunidade, de quem
+/// o abriu ou o trabalha ser o único a tentá-lo. Acaba com a primeira
+/// ascensão ou quando o dono libera o projeto.
+/// @label:pt-br Reserva de projeto
+/// @label:en Project reservation
+relator ReservaDeProjeto {
+    @mediation [1..*] -- [1] (const) DonoDoProjeto
+    @mediation [1] -- [1] (const) ProjetoFechado
+}

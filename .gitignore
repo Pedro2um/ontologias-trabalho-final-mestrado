@@ -20,3 +20,4 @@ packages/language/tools/patterns-page/patterns.html
 packages/language/tools/type-level-page/type-level.html
 packages/language/tools/handout-page/handout.html
 packages/language/tools/publication-page/publication.html
+*.pdf

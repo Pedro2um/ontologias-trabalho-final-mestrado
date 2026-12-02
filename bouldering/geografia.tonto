@@ -1,0 +1,70 @@
+package geografia in bouldering
+
+/// Lugar reconhecido pela comunidade de escalada como destino de bouldering,
+/// cujos membros são os blocos escaláveis nele. Também chamado de "pico".
+/// Exemplo: Morro do Moreno.
+/// @label:pt-br Área de escalada
+/// @label:en Climbing area
+collective AreaDeEscalada {
+    nome: string
+    @membership [1] <>-- [1..*] (blocos) Bloco
+}
+
+/// Agrupamento de blocos próximos que a comunidade trata como uma unidade de
+/// orientação e acesso. Também chamado de "setor". Exemplo: Complexo da
+/// Jaqueira. Um complexo é uma subcoleção da área em que está; como seus
+/// blocos são membros da área por si mesmos, a ligação entre complexo e área
+/// é escrita como associação (`ficaEm`), com a restrição de que todo bloco de
+/// um complexo é membro da área do complexo.
+/// @label:pt-br Complexo
+/// @label:en Boulder complex
+collective Complexo {
+    nome: string
+    @membership [0..1] <>-- [2..*] (blocos) Bloco
+}
+
+/// O complexo fica em uma única área de escalada.
+relation Complexo [0..*] -- ficaEm -- [1] (const) AreaDeEscalada
+
+/// Bloco de rocha individual: o objeto físico sobre o qual os boulders são
+/// escalados. Também chamado de "pedra". Em inglês, "boulder" designa a
+/// rocha; aqui a rocha é sempre "bloco", e "boulder" é a linha. Pertence a
+/// uma área e, opcionalmente, a um complexo -- há blocos isolados, fora de
+/// qualquer complexo. Exemplo: Bloco da Jaqueira.
+/// @label:pt-br Bloco
+/// @label:en Boulder (rock)
+kind Bloco {
+    nome: string
+    @componenthood (const) [1] <>-- [1..*] (agarras) Agarra
+}
+
+/// Parte do bloco usada como apoio de mão ou de pé, inclusive a borda por
+/// onde se vira o bloco. Também chamada de "pegada". É uma entidade, e não um
+/// texto, para que vários boulders possam começar ou terminar na mesma
+/// agarra. Algumas recebem nome próprio da comunidade (por exemplo, "o
+/// Jorge"). Seu tipo (reglete, batente, invertida...) não é modelado: está
+/// na descrição do boulder.
+/// @label:pt-br Agarra
+/// @label:en Hold
+kind Agarra {
+    nome: string [0..1]
+}
+
+/// Área do terreno ao pé do bloco onde cai quem cai de um boulder. Também
+/// chamada de "base" ou "landing".
+/// @label:pt-br Zona de queda
+/// @label:en Fall zone
+kind ZonaDeQueda {
+    base: CondicaoDaBase
+}
+
+/// Condição do terreno da zona de queda. Uma base irregular tem pedras,
+/// raízes ou desníveis que dificultam a disposição de crashpads e o trabalho
+/// dos spotters.
+/// @label:pt-br Condição da base
+/// @label:en Landing condition
+enum CondicaoDaBase {
+    plana,
+    inclinada,
+    irregular
+}
